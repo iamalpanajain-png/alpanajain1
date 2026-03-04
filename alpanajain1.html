@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Col. Alpana Jain – Mutual Fund & Insurance Advisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+,::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --navy:#0d1b3e;--navy2:#152347;
+  --gold:#c8a96e;--gold2:#e8c97e;--gold3:#a07840;
+  --cream:#f5f0e8;--cream2:#ede5d4;
+  --text:#2a2a2a;--text-light:#5a5a6a;--white:#ffffff;
+  --wa:#25d366;--wa-dark:#128c7e;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
+
+/* ══════════════════════════════
+   WHATSAPP FLOATING BUTTON
+══════════════════════════════ */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.wa-bubble{
+  background:var(--white);border-radius:12px;padding:12px 16px;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);max-width:220px;
+  font-size:13px;color:var(--text);line-height:1.5;
+  display:none;animation:popIn .3s ease;
+  border-left:4px solid var(--wa);
+}
+.wa-bubble strong{display:block;font-size:12px;color:var(--wa-dark);margin-bottom:3px;}
+.wa-btn{
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,var(--wa),var(--wa-dark));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  cursor:pointer;border:none;outline:none;
+  animation:pulse-wa 2.5s infinite;transition:transform .2s;
+  text-decoration:none;
+}
+.wa-btn:hover{transform:scale(1.1);}
+.wa-btn svg{width:30px;height:30px;fill:#fff;}
+.wa-close{
+  position:absolute;top:-8px;right:-8px;width:20px;height:20px;
+  background:#e74c3c;border-radius:50%;color:#fff;font-size:12px;
+  display:none;align-items:center;justify-content:center;
+  cursor:pointer;font-weight:700;line-height:1;border:2px solid #fff;
+}
+.wa-float:hover .wa-bubble{display:block;}
+.wa-float:hover .wa-close{display:flex;}
+@keyframes pulse-wa{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}
+  50%{box-shadow:0 4px 30px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.1)}
+}
+@keyframes popIn{from{opacity:0;transform:scale(.8)translateY(10px)}to{opacity:1;transform:scale(1)translateY(0)}}
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(13,27,62,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,169,110,.2);
+  padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;height:58px;
+}
+.nav-brand{font-family:'Cinzel',serif;color:var(--gold);font-size:13px;letter-spacing:2px;white-space:nowrap;}
+.nav-links{display:flex;gap:20px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-family:'Cinzel',serif;transition:color .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold)!important;color:var(--navy)!important;padding:6px 14px;border-radius:2px;font-weight:700!important;}
+.nav-cta:hover{background:var(--gold2)!important;}
+.hamburger{display:none;background:none;border:none;color:var(--gold);font-size:24px;cursor:pointer;padding:4px 8px;line-height:1;}
+
+/* Mobile nav */
+.mob-nav{
+  display:none;position:fixed;top:58px;left:0;right:0;
+  background:rgba(10,18,40,.98);z-index:199;
+  flex-direction:column;gap:0;
+  border-bottom:1px solid rgba(200,169,110,.2);
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+}
+.mob-nav.open{display:flex;max-height:400px;}
+.mob-nav a{
+  color:rgba(255,255,255,.8);text-decoration:none;
+  font-family:'Cinzel',serif;font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;padding:15px 5%;
+  border-bottom:1px solid rgba(200,169,110,.1);
+  display:block;transition:color .3s,background .3s;
+}
+.mob-nav a:hover{color:var(--gold);background:rgba(200,169,110,.05);}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero{
+  min-height:92vh;
+  background:linear-gradient(135deg,#0a1220 0%,#0d1b3e 45%,#1a2d5a 100%);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:80px 5% 60px;
+}
+.hero-bg{position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 50%,rgba(200,169,110,.08) 0%,transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(200,169,110,.06) 0%,transparent 40%);}
+.hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,169,110,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(200,169,110,.04) 1px,transparent 1px);
+  background-size:60px 60px;}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,169,110,.12);border:1px solid rgba(200,169,110,.3);
+  padding:5px 12px;border-radius:2px;margin-bottom:18px;}
+.hero-badge::before{content:'✦';color:var(--gold);font-size:8px;}
+.hero-badge span{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+h1{font-family:'Cinzel',serif;font-size:clamp(28px,4.5vw,54px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:6px;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2vw,21px);color:var(--gold);margin-bottom:14px;}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.65);line-height:1.85;max-width:460px;margin-bottom:26px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:12px 22px;border-radius:2px;text-decoration:none;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:all .3s;box-shadow:0 4px 20px rgba(200,169,110,.3);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,169,110,.4);}
+.btn-secondary{border:1px solid rgba(200,169,110,.5);color:var(--gold);padding:12px 22px;border-radius:2px;text-decoration:none;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:all .3s;}
+.btn-secondary:hover{background:rgba(200,169,110,.1);}
+.btn-wa{background:linear-gradient(135deg,var(--wa),var(--wa-dark));color:#fff;padding:12px 22px;border-radius:2px;text-decoration:none;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:all .3s;display:flex;align-items:center;gap:8px;}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.35);}
+.btn-wa svg{width:16px;height:16px;fill:#fff;flex-shrink:0;}
+
+/* Profile card */
+.profile-card{background:rgba(255,255,255,.04);border:1px solid rgba(200,169,110,.25);border-radius:12px;padding:28px;backdrop-filter:blur(10px);position:relative;overflow:hidden;}
+.profile-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--gold),var(--gold2),var(--gold3));}
+.pc-title{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:var(--gold);opacity:.7;margin-bottom:14px;text-transform:uppercase;}
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.reg-block{background:rgba(200,169,110,.07);border:1px solid rgba(200,169,110,.15);border-radius:6px;padding:9px 11px;}
+.reg-label{font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px;color:var(--gold);opacity:.7;text-transform:uppercase;margin-bottom:2px;}
+.reg-val{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:500;color:var(--cream);}
+.clist{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid rgba(200,169,110,.15);}
+.crow{display:flex;align-items:center;gap:9px;}
+.ci{width:26px;height:26px;background:rgba(200,169,110,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.ct{font-family:'Cormorant Garamond',serif;font-size:14px;color:rgba(255,255,255,.75);}
+.ct a{color:var(--gold);text-decoration:none;}
+.ct a:hover{text-decoration:underline;}
+
+/* ══════════════════════════════
+   SECTION COMMONS
+══════════════════════════════ */
+section{padding:70px 5%;}
+.container{max-width:1200px;margin:0 auto;}
+.sbadge{display:inline-flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold3);text-transform:uppercase;margin-bottom:8px;}
+.sbadge::before{content:'✦';font-size:7px;}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(20px,2.8vw,36px);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:10px;}
+.sec-intro{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,1.8vw,17px);color:var(--text-light);line-height:1.8;max-width:660px;margin-bottom:38px;}
+.gold-line{width:52px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin-bottom:16px;border-radius:2px;}
+
+/* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+.stat-card{background:var(--cream);border:1px solid var(--cream2);border-radius:8px;padding:16px;text-align:center;border-top:3px solid var(--gold);}
+.stat-num{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--navy);}
+.stat-lbl{font-size:10px;color:var(--text-light);margin-top:3px;}
+.about-text p{font-size:14px;color:var(--text-light);line-height:1.9;margin-bottom:13px;}
+.cred-list{display:flex;flex-direction:column;gap:8px;margin-top:18px;}
+.cred{display:flex;align-items:center;gap:12px;padding:9px 13px;background:var(--cream);border-radius:6px;border-left:3px solid var(--gold);}
+.cred-lbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--gold3);text-transform:uppercase;min-width:80px;}
+.cred-val{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--navy);font-weight:500;}
+
+/* ══════════════════════════════
+   MUTUAL FUNDS
+══════════════════════════════ */
+.mf{background:linear-gradient(135deg,#0d1b3e,#152347);position:relative;overflow:hidden;}
+.mf .sec-title{color:#fff;}
+.mf .sec-intro{color:rgba(255,255,255,.6);}
+.mf .sbadge{color:var(--gold);}
+.mf-bg{position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(200,169,110,.08) 0%,transparent 60%);}
+.mf-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:36px;}
+.mf-card{background:rgba(255,255,255,.04);border:1px solid rgba(200,169,110,.2);border-radius:10px;padding:20px 16px;transition:all .3s;position:relative;overflow:hidden;}
+.mf-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transition:transform .3s;}
+.mf-card:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);}
+.mf-card:hover::before{transform:scaleX(1);}
+.mf-icon{font-size:24px;margin-bottom:10px;}
+.mf-name{font-family:'Cinzel',serif;font-size:11px;font-weight:600;color:var(--gold);margin-bottom:5px;}
+.mf-desc{font-size:11px;color:rgba(255,255,255,.55);line-height:1.7;}
+.fund-types{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.ft{display:flex;gap:11px;padding:14px;background:rgba(255,255,255,.03);border:1px solid rgba(200,169,110,.15);border-radius:8px;align-items:flex-start;}
+.ft-dot{width:9px;height:9px;background:var(--gold);border-radius:50%;margin-top:4px;flex-shrink:0;}
+.ft-name{font-family:'Cinzel',serif;font-size:11px;color:var(--cream);margin-bottom:3px;}
+.ft-desc{font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;}
+.sip-box{margin-top:36px;background:rgba(200,169,110,.08);border:1px solid rgba(200,169,110,.25);border-radius:12px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;}
+.sip-title{font-family:'Cinzel',serif;font-size:18px;color:var(--gold);margin-bottom:9px;}
+.sip-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.8;}
+.sip-steps{display:flex;flex-direction:column;gap:11px;}
+.sip-step{display:flex;gap:11px;align-items:flex-start;}
+.sip-num{width:24px;height:24px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:var(--navy);flex-shrink:0;}
+.sip-txt{font-size:12px;color:rgba(255,255,255,.65);line-height:1.6;padding-top:3px;}
+.sip-txt strong{color:var(--cream);}
+.disc{font-size:10px;color:rgba(255,255,255,.25);margin-top:18px;font-style:italic;}
+
+/* ══════════════════════════════
+   INSURANCE
+══════════════════════════════ */
+.ins{background:var(--cream);}
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.ins-panel{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 4px 26px rgba(0,0,0,.06);border:1px solid var(--cream2);}
+.ins-hd{padding:22px 24px 18px;display:flex;align-items:center;gap:13px;}
+.ins-ico{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.life-ico{background:linear-gradient(135deg,#1a3a5c,#0d1b3e);}
+.health-ico{background:linear-gradient(135deg,#1a4a2e,#0a2a18);}
+.ins-hd-txt h3{font-family:'Cinzel',serif;font-size:14px;color:var(--navy);margin-bottom:2px;}
+.ins-hd-txt span{font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--text-light);font-style:italic;}
+.ins-body{padding:0 24px 22px;}
+.ins-body p{font-size:13px;color:var(--text-light);line-height:1.8;margin-bottom:11px;}
+.ins-feats{display:flex;flex-direction:column;gap:6px;}
+.ins-feat{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-light);}
+.ins-feat::before{content:'✓';color:var(--gold);font-weight:700;font-size:11px;flex-shrink:0;}
+.ins-reg{margin-top:12px;padding:7px 11px;background:var(--cream);border-radius:6px;border-left:3px solid var(--gold);font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;color:var(--navy);}
+
+/* ══════════════════════════════
+   HOW TO START
+══════════════════════════════ */
+.start{background:var(--white);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;}
+.steps::before{content:'';position:absolute;top:32px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));opacity:.3;}
+.step{text-align:center;padding:8px;}
+.step-num{width:62px;height:62px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--navy);margin:0 auto 14px;background:var(--white);position:relative;z-index:1;transition:all .3s;}
+.step:hover .step-num{background:var(--navy);color:var(--gold);}
+.step-title{font-family:'Cinzel',serif;font-size:12px;color:var(--navy);margin-bottom:6px;}
+.step-desc{font-size:12px;color:var(--text-light);line-height:1.7;}
+
+/* ══════════════════════════════
+   CONTACT
+══════════════════════════════ */
+.contact{background:linear-gradient(135deg,#0a1220,#0d1b3e);position:relative;overflow:hidden;}
+.contact::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,169,110,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(200,169,110,.03) 1px,transparent 1px);
+  background-size:50px 50px;}
+.contact .sec-title{color:#fff;}
+.contact .sec-intro{color:rgba(255,255,255,.55);}
+.contact .sbadge{color:var(--gold);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;position:relative;z-index:1;}
+.ccards{display:flex;flex-direction:column;gap:12px;}
+.cc{display:flex;align-items:center;gap:13px;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(200,169,110,.18);border-radius:8px;transition:all .3s;}
+.cc:hover{background:rgba(200,169,110,.07);border-color:rgba(200,169,110,.35);}
+.cc-icon{font-size:18px;width:40px;text-align:center;flex-shrink:0;}
+.cc-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--gold);opacity:.7;text-transform:uppercase;margin-bottom:2px;}
+.cc-val{font-size:13px;color:rgba(255,255,255,.8);}
+.cc-val a{color:rgba(255,255,255,.8);text-decoration:none;}
+.cc-val a:hover{color:var(--gold);}
+.wa-card{background:rgba(37,211,102,.08)!important;border-color:rgba(37,211,102,.3)!important;}
+.wa-card:hover{background:rgba(37,211,102,.14)!important;border-color:rgba(37,211,102,.5)!important;}
+.wa-card .cc-label{color:var(--wa)!important;opacity:1!important;}
+.wa-card .cc-val a{color:var(--wa)!important;}
+.reg-info{margin-top:20px;padding:16px;background:rgba(200,169,110,.08);border:1px solid rgba(200,169,110,.2);border-radius:8px;}
+.reg-info p{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--gold);opacity:.8;margin-bottom:7px;}
+.reg-info span{font-size:11px;color:rgba(255,255,255,.5);line-height:2.1;}
+.form-area{background:rgba(255,255,255,.03);border:1px solid rgba(200,169,110,.2);border-radius:12px;overflow:hidden;}
+.form-hd{background:rgba(200,169,110,.1);padding:14px 20px;border-bottom:1px solid rgba(200,169,110,.2);}
+.form-hd h3{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);letter-spacing:1px;}
+.open-btn{display:block;text-align:center;padding:10px;border:1px solid rgba(200,169,110,.3);border-radius:4px;color:var(--gold);text-decoration:none;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:all .3s;margin:12px 20px;}
+.open-btn:hover{background:rgba(200,169,110,.08);border-color:rgba(200,169,110,.5);}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{background:#060d1e;padding:32px 5%;text-align:center;border-top:1px solid rgba(200,169,110,.15);}
+.ft-brand{font-family:'Cinzel',serif;font-size:14px;color:var(--gold);margin-bottom:4px;letter-spacing:2px;}
+.ft-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:rgba(255,255,255,.35);margin-bottom:14px;}
+.ft-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:12px;}
+.ft-links a{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:rgba(200,169,110,.5);text-decoration:none;text-transform:uppercase;transition:color .3s;}
+.ft-links a:hover{color:var(--gold);}
+.ft-disc{font-size:10px;color:rgba(255,255,255,.2);max-width:560px;margin:0 auto;line-height:1.7;}
+
+/* ══════════════════════════════
+   RESPONSIVE — TABLET (≤900px)
+══════════════════════════════ */
+@media(max-width:900px){
+  nav{padding:0 4%;}
+  .nav-links{display:none;}
+  .hamburger{display:block;}
+  .hero-inner{grid-template-columns:1fr;gap:28px;}
+  .hero{min-height:auto;padding:80px 4% 50px;}
+  .hero-desc{max-width:100%;}
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .mf-cards{grid-template-columns:1fr 1fr;}
+  .fund-types{grid-template-columns:1fr;}
+  .sip-box{grid-template-columns:1fr;}
+  .ins-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .steps::before{display:none;}
+  .contact-inner{grid-template-columns:1fr;gap:32px;}
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — MOBILE (≤600px)
+══════════════════════════════ */
+@media(max-width:600px){
+  nav{height:54px;padding:0 4%;}
+  .nav-brand{font-size:11px;letter-spacing:1px;}
+  .mob-nav{top:54px;}
+  section{padding:50px 4%;}
+  .hero{padding:70px 4% 44px;}
+  h1{font-size:clamp(26px,7vw,36px);}
+  .hero-sub{font-size:16px;}
+  .hero-btns{flex-direction:column;gap:10px;}
+  .btn-primary,.btn-secondary,.btn-wa{width:100%;justify-content:center;text-align:center;}
+  .mf-cards{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .reg-grid{grid-template-columns:1fr;}
+  .about-stats{grid-template-columns:1fr 1fr;}
+  .wa-float{bottom:16px;right:16px;}
+  .wa-btn{width:52px;height:52px;}
+  .wa-btn svg{width:26px;height:26px;}
+  .wa-bubble{max-width:180px;font-size:12px;}
+  /* stack profile card items */
+  .profile-card{padding:20px;}
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — SMALL (≤380px)
+══════════════════════════════ */
+@media(max-width:380px){
+  .about-stats{grid-template-columns:1fr;}
+  .hero-badge span{font-size:8px;letter-spacing:2px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     WHATSAPP FLOATING BUTTON
+════════════════════════════ -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble">
+    <strong>💬 Chat with Col. Alpana Jain</strong>
+    Hi! I'm here to help with Mutual Funds & Insurance. Let's talk!
+  </div>
+  <a class="wa-btn" href="https://wa.me/917769985467?text=Hello%20Col.%20Alpana%20Jain%2C%20I%20would%20like%20to%20know%20more%20about%20your%20Mutual%20Fund%20and%20Insurance%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ════════════════════════════
+     NAV
+════════════════════════════ -->
+<nav>
+  <div class="nav-brand">Col. Alpana Jain</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#mf">Mutual Funds</a></li>
+    <li><a href="#ins">Insurance</a></li>
+    <li><a href="#start">How to Start</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#about">About</a>
+  <a href="#mf">Mutual Funds</a>
+  <a href="#ins">Insurance</a>
+  <a href="#start">How to Start</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span>Colonel · Indian Army (Retd.)</span></div>
+      <h1>Alpana Jain</h1>
+      <div class="hero-sub">Mutual Fund Distributor & Insurance Advisor</div>
+      <p class="hero-desc">Bringing the discipline of military service to your financial planning. Trusted guidance on mutual funds, life insurance and health insurance — to help you build wealth, protect your family and secure your future.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Free Consultation</a>
+        <a href="https://wa.me/917769985467?text=Hello%20Col.%20Alpana%20Jain%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" class="btn-wa">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="https://mutual-funds-made-easy-r13yqhp.gamma.site" target="_blank" class="btn-secondary">My Website ↗</a>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="pc-title">Registrations & Credentials</div>
+      <div class="reg-grid">
+        <div class="reg-block"><div class="reg-label">ARN Number</div><div class="reg-val">346055</div></div>
+        <div class="reg-block"><div class="reg-label">EUIN</div><div class="reg-val">E659108</div></div>
+        <div class="reg-block"><div class="reg-label">Life Insurance</div><div class="reg-val" style="font-size:11px">ABLIC1003422288</div></div>
+        <div class="reg-block"><div class="reg-label">Health Insurance</div><div class="reg-val" style="font-size:11px">NBHDEL01291029</div></div>
+      </div>
+      <div class="clist">
+        <div class="crow"><div class="ci">📱</div><div class="ct"><a href="tel:+917769985467">+91 776 99 85467</a></div></div>
+        <div class="crow"><div class="ci">✉️</div><div class="ct"><a href="mailto:alpanajain.mf@gmail.com">alpanajain.mf@gmail.com</a></div></div>
+        <div class="crow"><div class="ci">💬</div><div class="ct"><a href="https://wa.me/917769985467" target="_blank">WhatsApp Chat</a></div></div>
+        <div class="crow"><div class="ci">🌐</div><div class="ct"><a href="https://mutual-funds-made-easy-r13yqhp.gamma.site" target="_blank">Visit My Website</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     ABOUT
+════════════════════════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="sbadge">About Me</div>
+        <div class="gold-line"></div>
+        <h2 class="sec-title">Service, Integrity & Financial Excellence</h2>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">AMFI</div><div class="stat-lbl">Registered Distributor</div></div>
+          <div class="stat-card"><div class="stat-num">IRDAI</div><div class="stat-lbl">Licensed Advisor</div></div>
+          <div class="stat-card"><div class="stat-num">ARN</div><div class="stat-lbl">346055</div></div>
+          <div class="stat-card"><div class="stat-num">3+</div><div class="stat-lbl">Insurance Licences</div></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>As a retired Colonel of the Indian Army, I have spent decades in service to the nation — upholding discipline, responsibility, and a commitment to the well-being of others. I now bring those same values to financial planning.</p>
+        <p>As an AMFI-registered Mutual Fund Distributor and IRDAI-licensed Insurance Advisor, I guide individuals and families in making informed, goal-oriented financial decisions — whether that's starting a SIP, securing life cover, or planning for retirement.</p>
+        <p>My approach is straightforward: understand your needs, recommend the right products, and stay by your side as your trusted financial partner.</p>
+        <div class="cred-list">
+          <div class="cred"><span class="cred-lbl">ARN</span><span class="cred-val">346055 (AMFI Registered)</span></div>
+          <div class="cred"><span class="cred-lbl">EUIN</span><span class="cred-val">E659108</span></div>
+          <div class="cred"><span class="cred-lbl">Life Ins.</span><span class="cred-val">ABLIC1003422288</span></div>
+          <div class="cred"><span class="cred-lbl">Health Ins.</span><span class="cred-val">NBHDEL01291029</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     MUTUAL FUNDS
+════════════════════════════ -->
+<section class="mf" id="mf">
+  <div class="mf-bg"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="sbadge">Mutual Funds</div>
+    <div class="gold-line"></div>
+    <h2 class="sec-title">Your Gateway to Smart Investing</h2>
+    <p class="sec-intro">Mutual funds pool capital from many investors to access diversified portfolios. Whether you are starting small with a SIP or deploying a lump sum, there is a fund suited to your goals and risk appetite.</p>
+    <div class="mf-cards">
+      <div class="mf-card"><div class="mf-icon">🏛️</div><div class="mf-name">Professional Management</div><div class="mf-desc">SEBI-registered AMC fund managers handle research, allocation and security selection on your behalf.</div></div>
+      <div class="mf-card"><div class="mf-icon">🌐</div><div class="mf-name">Diversification</div><div class="mf-desc">Spread risk across sectors, asset classes and geographies — reducing single-stock concentration risk.</div></div>
+      <div class="mf-card"><div class="mf-icon">💰</div><div class="mf-name">Low Entry Barrier</div><div class="mf-desc">Start a SIP with as little as ₹500/month. Rupee cost averaging and compounding work over time.</div></div>
+      <div class="mf-card"><div class="mf-icon">🔒</div><div class="mf-name">SEBI Regulated</div><div class="mf-desc">All mutual funds in India are regulated by SEBI, ensuring governance, compliance and investor protection.</div></div>
+    </div>
+    <h3 style="font-family:'Cinzel',serif;font-size:15px;color:var(--gold);margin-bottom:14px;letter-spacing:1px;">Types of Mutual Funds</h3>
+    <div class="fund-types">
+      <div class="ft"><div class="ft-dot"></div><div><div class="ft-name">Equity Funds</div><div class="ft-desc">Higher growth potential for long-term goals. Suitable for risk-tolerant investors with a 5+ year horizon.</div></div></div>
+      <div class="ft"><div class="ft-dot" style="background:#7ec8e3"></div><div><div class="ft-name">Debt Funds</div><div class="ft-desc">Focused on income and capital preservation. Ideal for conservative investors or shorter horizons.</div></div></div>
+      <div class="ft"><div class="ft-dot" style="background:#a8d8a8"></div><div><div class="ft-name">Hybrid Funds</div><div class="ft-desc">Blend of equity and debt for balanced risk-return. Smoother ride through market volatility.</div></div></div>
+      <div class="ft"><div class="ft-dot" style="background:#f4a460"></div><div><div class="ft-name">Index / Passive Funds</div><div class="ft-desc">Low-cost exposure to market indices like Nifty 50. Efficient for long-term, cost-conscious investors.</div></div></div>
+    </div>
+    <div class="sip-box">
+      <div>
+        <div class="sip-title">What is a SIP?</div>
+        <p class="sip-desc">A Systematic Investment Plan (SIP) lets you invest a fixed amount at regular intervals. It leverages <strong style="color:var(--cream)">rupee cost averaging</strong>, buying more units when prices are low and fewer when high, smoothing out market volatility and building wealth steadily through the power of compounding.</p>
+      </div>
+      <div class="sip-steps">
+        <div class="sip-step"><div class="sip-num">1</div><div class="sip-txt"><strong>Start Small</strong> — Begin with an affordable monthly amount. Consistency matters more than size.</div></div>
+        <div class="sip-step"><div class="sip-num">2</div><div class="sip-txt"><strong>Stay Disciplined</strong> — Regular contributions reduce market-timing risk and build a savings habit.</div></div>
+        <div class="sip-step"><div class="sip-num">3</div><div class="sip-txt"><strong>Review Periodically</strong> — Rebalance as your goals or risk tolerance evolve over time.</div></div>
+      </div>
+    </div>
+    <p class="disc">* Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully before investing.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     INSURANCE
+════════════════════════════ -->
+<section class="ins" id="ins">
+  <div class="container">
+    <div class="sbadge">Insurance</div>
+    <div class="gold-line"></div>
+    <h2 class="sec-title">Protect What Matters Most</h2>
+    <p class="sec-intro">Insurance is the foundation of any sound financial plan. Before you invest, protect your family and your health — because wealth creation means little without adequate protection.</p>
+    <div class="ins-grid">
+      <div class="ins-panel">
+        <div class="ins-hd"><div class="ins-ico life-ico">🛡️</div><div class="ins-hd-txt"><h3>Life Insurance</h3><span>Financial security for your loved ones</span></div></div>
+        <div class="ins-body">
+          <p>Life insurance ensures your family's financial stability in your absence. It replaces lost income, clears outstanding debts, funds your children's education and secures your dependents' future.</p>
+          <p>A term plan provides high cover at low cost, while traditional plans combine protection with savings. The right plan depends on your age, income, liabilities and dependents.</p>
+          <div class="ins-feats">
+            <div class="ins-feat">Income replacement for dependents</div>
+            <div class="ins-feat">Coverage for outstanding loans & liabilities</div>
+            <div class="ins-feat">Children's education & marriage goals</div>
+            <div class="ins-feat">Tax benefit under Section 80C & 10(10D)</div>
+            <div class="ins-feat">Term, Endowment & ULIP options available</div>
+          </div>
+          <div class="ins-reg">Licence No. ABLIC1003422288</div>
+        </div>
+      </div>
+      <div class="ins-panel">
+        <div class="ins-hd"><div class="ins-ico health-ico">❤️</div><div class="ins-hd-txt"><h3>Health Insurance</h3><span>Medical protection without financial shock</span></div></div>
+        <div class="ins-body">
+          <p>Rising medical costs can wipe out years of savings in a single hospitalisation. A comprehensive health insurance policy covers hospitalisation, surgeries, critical illness treatment and preventive care.</p>
+          <p>Individual, family floater and senior citizen plans are available. Choosing the right sum insured and features is critical — and that is where expert guidance makes all the difference.</p>
+          <div class="ins-feats">
+            <div class="ins-feat">Hospitalisation & surgical coverage</div>
+            <div class="ins-feat">Critical illness & day-care procedures</div>
+            <div class="ins-feat">Pre & post hospitalisation expenses</div>
+            <div class="ins-feat">Cashless treatment at network hospitals</div>
+            <div class="ins-feat">Tax benefit under Section 80D</div>
+          </div>
+          <div class="ins-reg">Licence No. NBHDEL01291029</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     HOW TO START
+════════════════════════════ -->
+<section class="start" id="start">
+  <div class="container">
+    <div class="sbadge">Get Started</div>
+    <div class="gold-line"></div>
+    <h2 class="sec-title">Your Financial Journey in 4 Simple Steps</h2>
+    <p class="sec-intro">Getting started is easier than you think. I guide you through every step.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Free Consultation</div><div class="step-desc">Share your financial goals, income, timeline and risk comfort in a no-obligation discussion.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Complete KYC</div><div class="step-desc">KYC is mandatory. Submit your PAN, Aadhaar and address proof — done once, valid for all investments.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Choose Your Plan</div><div class="step-desc">I recommend SEBI-registered mutual funds and IRDAI-approved insurance plans aligned to your goals.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Start & Grow</div><div class="step-desc">Begin your SIP or lump-sum investment. I stay with you for reviews, top-ups and rebalancing.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     CONTACT
+════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sbadge">Contact</div>
+    <div class="gold-line"></div>
+    <h2 class="sec-title">Let's Plan Your Financial Future</h2>
+    <p class="sec-intro">Reach out for a free, no-obligation consultation. I'm here to help.</p>
+    <div class="contact-inner">
+      <div>
+        <div class="ccards">
+          <div class="cc"><div class="cc-icon">📱</div><div><div class="cc-label">Mobile</div><div class="cc-val"><a href="tel:+917769985467">+91 776 99 85467</a></div></div></div>
+          <div class="cc wa-card">
+            <div class="cc-icon">💬</div>
+            <div>
+              <div class="cc-label">WhatsApp</div>
+              <div class="cc-val"><a href="https://wa.me/917769985467?text=Hello%20Col.%20Alpana%20Jain%2C%20I%20would%20like%20to%20know%20more%20about%20your%20Mutual%20Fund%20and%20Insurance%20services." target="_blank">Chat Now on WhatsApp →</a></div>
+            </div>
+          </div>
+          <div class="cc"><div class="cc-icon">✉️</div><div><div class="cc-label">Email</div><div class="cc-val"><a href="mailto:alpanajain.mf@gmail.com">alpanajain.mf@gmail.com</a></div></div></div>
+          <div class="cc"><div class="cc-icon">🌐</div><div><div class="cc-label">Website</div><div class="cc-val"><a href="https://mutual-funds-made-easy-r13yqhp.gamma.site" target="_blank">mutual-funds-made-easy-r13yqhp.gamma.site</a></div></div></div>
+          <div class="cc"><div class="cc-icon">📋</div><div><div class="cc-label">Enquiry Form</div><div class="cc-val"><a href="https://docs.google.com/forms/d/e/1FAIpQLScycGM0vSmdtoDlHzNy9vqpIBGXNXI065DmUgcyHUgGjgMJbg/viewform?usp=sharing" target="_blank">Fill the Form →</a></div></div></div>
+        </div>
+        <div class="reg-info">
+          <p>REGULATORY REGISTRATIONS</p>
+          <span>ARN: 346055 &nbsp;|&nbsp; EUIN: E659108<br>Life Insurance: ABLIC1003422288<br>Health Insurance: NBHDEL01291029</span>
+        </div>
+      </div>
+      <div class="form-area">
+        <div class="form-hd"><h3>Client Enquiry Form</h3></div>
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLScycGM0vSmdtoDlHzNy9vqpIBGXNXI065DmUgcyHUgGjgMJbg/viewform?embedded=true"
+          width="100%" height="580" frameborder="0" marginheight="0" marginwidth="0"
+          style="display:block;background:#fff">Loading…</iframe>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScycGM0vSmdtoDlHzNy9vqpIBGXNXI065DmUgcyHUgGjgMJbg/viewform?usp=sharing" target="_blank" class="open-btn">🔗 Open Form in New Tab</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer>
+  <div class="ft-brand">Col. Alpana Jain (Retd.)</div>
+  <div class="ft-sub">Mutual Fund Distributor · Life & Health Insurance Advisor</div>
+  <div class="ft-links">
+    <a href="#about">About</a>
+    <a href="#mf">Mutual Funds</a>
+    <a href="#ins">Insurance</a>
+    <a href="#start">How to Start</a>
+    <a href="#contact">Contact</a>
+    <a href="https://mutual-funds-made-easy-r13yqhp.gamma.site" target="_blank">Website ↗</a>
+  </div>
+  <p class="ft-disc">ARN 346055 · EUIN E659108 · Life: ABLIC1003422288 · Health: NBHDEL01291029<br>
+  Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully before investing.</p>
+</footer>
+
+<!-- ════════════════════════════
+     JAVASCRIPT
+════════════════════════════ -->
+<script>
+// ── Hamburger menu ──
+const hamburger = document.getElementById('hamburger');
+const mobNav    = document.getElementById('mobNav');
+
+hamburger.addEventListener('click', () => {
+  const open = mobNav.classList.toggle('open');
+  hamburger.textContent = open ? '✕' : '☰';
+});
+
+// Close mobile nav on link click
+mobNav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobNav.classList.remove('open');
+    hamburger.textContent = '☰';
+  });
+});
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 62; // nav height
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ── WhatsApp bubble auto-show after 3s ──
+setTimeout(() => {
+  const bubble = document.querySelector('.wa-bubble');
+  if (bubble) bubble.style.display = 'block';
+}, 3000);
+
+// ── Scroll-reveal animation ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.mf-card,.ins-panel,.step,.cc,.stat-card,.ft').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
